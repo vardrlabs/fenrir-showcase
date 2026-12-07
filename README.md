@@ -14,6 +14,27 @@ green. All of the AI — vision, voice, command understanding — runs locally o
 the robot. It is built by [Vardr Labs](https://vardrlabs.com) as the
 reference platform for an open modular-robotics SDK.
 
+## The paper and its data
+
+**Present, Punctual, and Wrong: Silent Telemetry Faults in a Commercial Robot
+Actuator, and the Limits of Presence-Based Trust.**
+
+What the bench found is now written up and published with everything behind
+it. I measured three faults in a commercial actuator that arrive on time, well
+formed and with no error flag, and are not true, and I built a validator that
+checks the device's own statements against each other. The paper says what
+that validator catches and, just as plainly, what it cannot see.
+
+- **Read it:** [the paper, PDF, 27 pages](https://vardrlabs.com/assets/research/present-punctual-and-wrong_v1.0.pdf),
+  and [the page that walks through it](https://vardrlabs.com/research).
+- **The record:** [doi:10.5281/zenodo.23776996](https://doi.org/10.5281/zenodo.23776996)
+  on Zenodo, version 1.0, published 2026-10-29. It holds the CAN captures, the
+  ground-truth records, the recordings, the bench logs, the validator and the
+  analysis: 221 files in five archives, and one command reruns the results.
+- **The record's licences:** code Apache-2.0, data and documents CC BY 4.0.
+
+If you use the data, please cite the record.
+
 ## Latest from the bench
 
 ![One power-up, three actuators: READY before the restore](docs/media/boot_restore.svg)
@@ -58,8 +79,11 @@ the whole idea behind how FENRIR will decide whether to trust a leg you just
 plugged in. Read
 [two lies and a workaround](docs/bringup/2026-09-10-two-lies-and-a-workaround.md).
 
-**Nothing has moved under power.** No motor has been armed, no motion
-commanded, and no gait has run on hardware. There is no leg yet — these are
+**One actuator has moved under power.** In early November I drove it with
+ODrive's own tool, odrivetool, over USB, with the robot's controller out of
+the loop, and I did not log that run. Nothing has moved under FENRIR's own
+software yet, and getting it there is what I am building now. No gait has run
+on hardware. There is no leg yet. These are
 individual actuators clamped to a bench. Follow the
 [bring-up log](docs/bringup/) for what each session measured. Everything below
 is simulation and CI, real and current — the badge above runs the production
@@ -159,4 +183,4 @@ Apache-2.0 planned; hardware: CERN-OHL-P planned).
 ---
 
 *This repository is manually curated from the private development repo at
-milestones. Last updated: 2026-10-09.*
+milestones. Last updated: 2026-12-06.*

@@ -133,7 +133,10 @@ recovery. At every power-up each actuator reports a position that is not yet rea
 had called it ready long before. The cross-checks cannot see a whole-turn jump, so the
 fix is a rule about time. See [ready, before it was](bringup/2026-10-09-ready-before-it-was.md).
 
-**Next gate · first motion under power:** make readiness wait until the power-on
+**Next gate · first motion under the robot's own controller:** one actuator has
+already been moved by hand with ODrive's own tool, odrivetool, in early November
+2026, a run I did not log. The gate is motion the controller commands. To get
+there: make readiness wait until the power-on
 restore has landed, and treat any whole-turn jump after it as a fault; teach the
 validation checks to follow a joint that is moving; then one-joint bring-up using the
 same wiggle procedure that runs in CI, and bench characterization. The emergency stop
